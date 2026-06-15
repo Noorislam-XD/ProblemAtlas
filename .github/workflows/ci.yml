@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline:
+    name: Pipeline Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Import check
+        run: |
+          cd $(git rev-parse --show-toplevel)
+          python -c "
+          from pipeline.agents.utils import extract_json, make_claude_json_caller
+          from pipeline.validate import validate_file
+          from pipeline.build_index import load_all_opportunities
+
+          # Test JSON extraction
+          assert extract_json('[{\"id\": \"test\"}]')[0]['id'] == 'test'
+          assert extract_json('\`\`\`json\n{\"k\": 1}\n\`\`\`')['k'] == 1
+          print('✓ extract_json OK')
+
+          # Test validate on seed data
+          from pathlib import Path
+          errors = validate_file(Path('data/developer-tools/python-debugging-2025-06.json'))
+          assert not errors, f'Seed file invalid: {errors}'
+          print('✓ Seed file validation OK')
+
+          # Test build index
+          opps, count, errs = load_all_opportunities()
+          assert len(opps) > 0, 'No opportunities found'
+          assert not errs, f'Build errors: {errs}'
+          print(f'✓ Index build OK — {len(opps)} opportunities from {count} files')
+          "
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short
+        continue-on-error: true
+
+  site:
+    name: Site Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build index
+        run: python pipeline/build_index.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install and build
+        working-directory: site
+        run: npm ci && npm run build

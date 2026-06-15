@@ -1,0 +1,49 @@
+name: "New Agent"
+description: "Propose a new specialized agent for the pipeline"
+title: "[Agent] "
+labels: ["agent", "enhancement"]
+body:
+  - type: input
+    id: agent_name
+    attributes:
+      label: Agent name
+      placeholder: "e.g. Geography Agent, Regulatory Agent"
+    validations:
+      required: true
+
+  - type: textarea
+    id: role
+    attributes:
+      label: What does this agent do?
+      description: One paragraph describing its role and what signal it adds
+    validations:
+      required: true
+
+  - type: dropdown
+    id: position
+    attributes:
+      label: Where does it fit?
+      options:
+        - "After Scout (raw data enrichment)"
+        - "After Pain (pain point enrichment)"
+        - "After Clustering (cluster enrichment)"
+        - "Before Judge (pre-scoring)"
+        - "Parallel to existing enrichment agents"
+        - "Post-pipeline async enrichment"
+    validations:
+      required: true
+
+  - type: textarea
+    id: io
+    attributes:
+      label: Input / Output types
+      placeholder: |
+        Input:  List[Cluster]
+        Output: List[GeographySignal]  # e.g. {cluster_id, top_regions, regional_demand}
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      options:
+        - label: This agent adds a signal that improves the final opportunity score
+        - label: I'm willing to implement it and open a PR

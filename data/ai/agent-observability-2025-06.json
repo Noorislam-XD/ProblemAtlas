@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "query": "AI agent observability monitoring problems",
+    "category": "ai",
+    "contributor": "lightxyz",
+    "date": "2025-06",
+    "sources": ["hackernews", "github_issues"],
+    "pipeline_version": "0.2.0",
+    "post_count": 19,
+    "notes": "Seed entry"
+  },
+  "opportunities": [
+    {
+      "id": "opp_ai_obs_001",
+      "title": "AI Agent Observability Platform",
+      "summary": "Teams shipping LLM-powered agents have no visibility into what their agents are doing at runtime. Token costs are invisible, reasoning chains are opaque, and failures are hard to reproduce. The logging and tracing tools built for traditional software don't map to agent workflows.",
+      "category": "ai",
+      "scores": {
+        "final": 8.3,
+        "frequency": 8.5,
+        "severity": 8.5,
+        "market": 8.0,
+        "trend": 9.0,
+        "competition": 7.5,
+        "feasibility": 7.0
+      },
+      "pain_points": [
+        {
+          "title": "No visibility into agent reasoning at runtime",
+          "description": "When a multi-agent pipeline fails or produces wrong output, developers have no way to inspect which agent made the wrong decision, what context it had, or why it chose a particular tool call.",
+          "severity": 9.0,
+          "category": "observability",
+          "quotes": [
+            "My agent pipeline fails 1 in 10 runs and I have literally no idea why — there's nothing to look at",
+            "I'm running 6 agents in parallel and when something goes wrong I have to add print statements everywhere like a caveman"
+          ],
+          "sources": ["hackernews", "github_issues"]
+        },
+        {
+          "title": "Token costs are invisible until the bill arrives",
+          "description": "Companies shipping agents to production have no per-run, per-agent, or per-user cost attribution. They discover cost problems from their Anthropic/OpenAI invoice, not from monitoring.",
+          "severity": 8.0,
+          "category": "cost",
+          "quotes": [
+            "We had a customer that triggered a loop in our agent — burned $200 in tokens before we noticed"
+          ],
+          "sources": ["reddit/r/MachineLearning"]
+        }
+      ],
+      "trend": {
+        "direction": "rising",
+        "momentum_score": 9.0,
+        "keywords": ["LLM observability", "agent tracing", "AI ops", "token cost attribution"]
+      },
+      "market": {
+        "tam_estimate": "$2B (AI infrastructure tooling)",
+        "willingness_to_pay": "$99–499/mo per team",
+        "target_segments": ["AI startups", "enterprise AI teams", "LLM app developers"],
+        "revenue_potential": 8.5
+      },
+      "competitors": [
+        {
+          "name": "LangSmith",
+          "url": "https://smith.langchain.com",
+          "description": "LangChain's observability platform",
+          "weaknesses": ["LangChain lock-in", "no cost attribution", "limited non-LangChain support"],
+          "market_position": "fragmented"
+        },
+        {
+          "name": "Helicone",
+          "url": "https://helicone.ai",
+          "description": "LLM observability proxy",
+          "weaknesses": ["proxy architecture adds latency", "no agent-level tracing", "limited analytics"],
+          "market_position": "fragmented"
+        }
+      ],
+      "mvp": {
+        "title": "AgentScope",
+        "description": "An SDK-agnostic tracing library (one import, one decorator) that captures every LLM call, tool invocation, and agent handoff in a multi-agent pipeline. Ships with a local dashboard showing per-run traces, token cost attribution, and failure replay. Works with any LLM provider.",
+        "core_features": [
+          "One-line instrumentation (decorator or context manager)",
+          "Per-agent token + cost attribution",
+          "Trace timeline with tool call visualization",
+          "Failure replay — re-run any failed trace with same inputs",
+          "Local dashboard + optional cloud sync"
+        ],
+        "tech_stack": ["Python", "OpenTelemetry", "SQLite", "React"],
+        "time_to_mvp": "4–6 weeks"
+      },
+      "risks": {
+        "risks": [
+          "Anthropic or OpenAI could ship native observability and own this entirely",
+          "Market is fragmenting fast — Datadog, New Relic entering",
+          "Hard to monetize open-source tracing libraries"
+        ],
+        "assumptions": [
+          "Teams will pay separately for observability vs. bundling with their LLM provider",
+          "Multi-agent pipelines become the norm (not yet proven at scale)"
+        ],
+        "bear_score": 5.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: "New Data Source"
+description: "Propose or contribute a new data source for the Scout Agent"
+title: "[Source] "
+labels: ["data-source", "enhancement"]
+body:
+  - type: input
+    id: source_name
+    attributes:
+      label: Source name
+      placeholder: "e.g. Product Hunt, Indie Hackers, App Store reviews"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: auth_required
+    attributes:
+      label: Authentication required?
+      options:
+        - "No (public API or JSON endpoint)"
+        - "Yes (free API key)"
+        - "Yes (OAuth)"
+    validations:
+      required: true
+
+  - type: input
+    id: api_url
+    attributes:
+      label: API / endpoint URL
+      placeholder: "https://api.example.com/search"
+
+  - type: textarea
+    id: value
+    attributes:
+      label: Why is this source valuable?
+      description: What pain points does it surface that Reddit/HN/GitHub miss?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: The source has a stable, accessible API or public endpoint
+        - label: The content contains real user complaints or feature requests
+        - label: I'm willing to write the fetcher and open a PR

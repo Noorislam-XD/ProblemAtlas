@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProblemAtlas Opportunity File",
+  "description": "Schema for a single opportunity contribution to the ProblemAtlas dataset",
+  "type": "object",
+  "required": ["meta", "opportunities"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["query", "category", "contributor", "date", "sources", "pipeline_version"],
+      "properties": {
+        "query":            { "type": "string", "minLength": 3 },
+        "category":         { "type": "string", "enum": ["developer-tools","productivity","ai","fintech","saas","health","education","other"] },
+        "contributor":      { "type": "string", "description": "GitHub username" },
+        "date":             { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$", "description": "YYYY-MM" },
+        "sources":          { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "pipeline_version": { "type": "string" },
+        "post_count":       { "type": "integer", "minimum": 1 },
+        "notes":            { "type": "string" }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id","title","summary","scores","pain_points"],
+        "properties": {
+          "id":      { "type": "string" },
+          "title":   { "type": "string", "minLength": 3 },
+          "summary": { "type": "string", "minLength": 10 },
+          "category":{ "type": "string" },
+          "scores": {
+            "type": "object",
+            "required": ["final","frequency","severity","market","trend","competition","feasibility"],
+            "properties": {
+              "final":       { "type": "number", "minimum": 0, "maximum": 10 },
+              "frequency":   { "type": "number", "minimum": 0, "maximum": 10 },
+              "severity":    { "type": "number", "minimum": 0, "maximum": 10 },
+              "market":      { "type": "number", "minimum": 0, "maximum": 10 },
+              "trend":       { "type": "number", "minimum": 0, "maximum": 10 },
+              "competition": { "type": "number", "minimum": 0, "maximum": 10 },
+              "feasibility": { "type": "number", "minimum": 0, "maximum": 10 }
+            }
+          },
+          "pain_points": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["title","description","severity","category"],
+              "properties": {
+                "title":       { "type": "string" },
+                "description": { "type": "string" },
+                "severity":    { "type": "number", "minimum": 0, "maximum": 10 },
+                "category":    { "type": "string" },
+                "quotes":      { "type": "array", "items": { "type": "string" } },
+                "sources":     { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "trend": {
+            "type": "object",
+            "properties": {
+              "direction":      { "type": "string", "enum": ["rising","stable","declining"] },
+              "momentum_score": { "type": "number", "minimum": 0, "maximum": 10 },
+              "keywords":       { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "tam_estimate":        { "type": "string" },
+              "willingness_to_pay":  { "type": "string" },
+              "target_segments":     { "type": "array", "items": { "type": "string" } },
+              "revenue_potential":   { "type": "number", "minimum": 0, "maximum": 10 }
+            }
+          },
+          "competitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name","market_position"],
+              "properties": {
+                "name":            { "type": "string" },
+                "url":             { "type": "string" },
+                "description":     { "type": "string" },
+                "weaknesses":      { "type": "array", "items": { "type": "string" } },
+                "market_position": { "type": "string", "enum": ["dominant","fragmented","absent"] }
+              }
+            }
+          },
+          "mvp": {
+            "type": "object",
+            "properties": {
+              "title":         { "type": "string" },
+              "description":   { "type": "string" },
+              "core_features": { "type": "array", "items": { "type": "string" } },
+              "tech_stack":    { "type": "array", "items": { "type": "string" } },
+              "time_to_mvp":   { "type": "string" }
+            }
+          },
+          "risks": {
+            "type": "object",
+            "properties": {
+              "risks":       { "type": "array", "items": { "type": "string" } },
+              "assumptions": { "type": "array", "items": { "type": "string" } },
+              "bear_score":  { "type": "number", "minimum": 0, "maximum": 10 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
