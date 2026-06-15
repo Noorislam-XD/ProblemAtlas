@@ -1,0 +1,19 @@
+# CODEOWNERS — auto-request reviews from maintainers
+# See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything
+* @Noorislam-XD
+
+# Pipeline core — require maintainer review for agent changes
+/pipeline/agents/   @Noorislam-XD
+/pipeline/models/   @Noorislam-XD
+/pipeline/run.py    @Noorislam-XD
+
+# Schema changes need extra care — a schema break breaks all existing data
+/data/schema.json   @Noorislam-XD
+
+# CI / GitHub Actions — require maintainer sign-off
+/.github/workflows/ @Noorislam-XD
+
+# Dataset contributions — any contributor can add files here (no owner required)
+# /data/**/*.json  (intentionally unowned — open to all)

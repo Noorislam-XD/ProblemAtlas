@@ -1,0 +1,33 @@
+# Auto-label PRs based on changed files
+# https://github.com/actions/labeler
+
+dataset:
+  - changed-files:
+    - any-glob-to-any-file: 'data/**/*.json'
+
+pipeline:
+  - changed-files:
+    - any-glob-to-any-file: 'pipeline/**'
+
+site:
+  - changed-files:
+    - any-glob-to-any-file: 'site/**'
+
+ci:
+  - changed-files:
+    - any-glob-to-any-file: '.github/workflows/**'
+
+docs:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '*.md'
+      - 'CONTRIBUTING.md'
+      - '.github/**/*.md'
+
+schema:
+  - changed-files:
+    - any-glob-to-any-file: 'data/schema.json'
+
+tests:
+  - changed-files:
+    - any-glob-to-any-file: 'tests/**'
